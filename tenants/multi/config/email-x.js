@@ -417,6 +417,14 @@ config
       height: 100,
     },
   ])
+  .setAdUnits('data-center-today', [
+    {
+      name: 'header',
+      id: '6b16d69e717fa81ef1afcc76',
+      width: 600,
+      height: 100,
+    },
+  ])
   .setAdUnits('fm-update', [
     {
       name: 'header',

@@ -363,6 +363,15 @@ module.exports = {
       'inline-4': '6a9848eb2c4ae406078e9d6f',
       'inline-5': '6a9848edc4136290b254b1d8',
     },
+    'data-center-today': {
+      'toc-1': '6b16d69e84131bf00efd3337',
+      'toc-2': '6b16d69e84131bf00efd3339',
+      'inline-1': '6b16d69e84131bf00efd333b',
+      'inline-2': '6b16d69e84131bf00efd333d',
+      'inline-3': '6b16d69e84131bf00efd333f',
+      'inline-4': '6b16d69e84131bf00efd3341',
+      'inline-5': '6b16d69e84131bf00efd3343',
+    },
     'fm-update': {
       'toc-1': '6a99f646b72e67bfd6938dd4',
       'toc-2': '6a99f6491ffbf7554a1e3ab6',
