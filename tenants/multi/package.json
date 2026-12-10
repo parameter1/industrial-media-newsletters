@@ -9,7 +9,8 @@
     "account": "industrial-media",
     "tenant": "multi",
     "stack": "tauron",
-    "deploy": true
+    "deploy": true,
+    "graphqlApi": "mindful/websites"
   },
   "scripts": {
     "build": "yarn compile",

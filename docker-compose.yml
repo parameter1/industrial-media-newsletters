@@ -23,8 +23,13 @@ x-env-defaults: &env
   NEW_RELIC_ENABLED: ${NEW_RELIC_ENABLED-0}
   NEW_RELIC_LICENSE_KEY: ${NEW_RELIC_LICENSE_KEY-(unset)}
 
+# The tenant's GraphQL API is set in code: `newsletter.graphqlApi` in its package.json
+# (`mindful/websites`). In development that resolves to the public
+# https://apis.mindfulcms.com/graphql/website; deployed, to the internal host.
+# GRAPHQL_URI overrides it in development only, e.g. the legacy API:
+# GRAPHQL_URI=https://graphql.tauron.mindful-web.parameter1.com
 x-env-tauron: &env-tauron
-  GRAPHQL_URI: ${GRAPHQL_URI-https://graphql.tauron.mindful-web.parameter1.com}
+  GRAPHQL_URI: ${GRAPHQL_URI:-}
 
 services:
   terminal:
@@ -45,7 +50,7 @@ services:
     <<: *newsletter-cmd
     working_dir: /root/tenants/multi
     environment:
-      <<: *env-tauron
+      <<: [ *env, *env-tauron ]
       PORT: 80
       EXPOSED_PORT: 21094
       LIVERELOAD_PORT: 31094
