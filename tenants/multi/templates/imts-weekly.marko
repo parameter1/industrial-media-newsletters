@@ -1,5 +1,7 @@
 import contentUrl from "@industrial-media/common/utils/content-url";
 import contentList from "@industrial-media/common/graphql/fragments/content-list";
+import parseEmbeddedMedia from "@mindful-web/marko-newsletters/utils/parse-embedded-media";
+import embedStyles from "@industrial-media/common/utils/embed-styles";
 import waterMarkDisplay from "@industrial-media/common/utils/watermark-display";
 
 $ const { website } = out.global;
@@ -266,7 +268,7 @@ $ const textAdButtonLinkStyle = {
                             </tr>
                           </common-table>
 
-                          <marko-core-obj-text tag="div" obj=node field="body" html=true attrs={ style: textAdCopyStyle } />
+                          <marko-core-text tag="div" value=parseEmbeddedMedia(node.body, Object.assign({}, embedStyles, { maxWidth: 260 })) html=true attrs={ style: textAdCopyStyle } />
 
                           <common-table align="right" padding=0 spacing=0>
                             <tr>
@@ -386,7 +388,7 @@ $ const textAdButtonLinkStyle = {
                         </tr>
                       </common-table>
 
-                      <marko-core-obj-text tag="div" obj=node field="body" html=true attrs={ style: textAdCopyStyle } />
+                      <marko-core-text tag="div" value=parseEmbeddedMedia(node.body, Object.assign({}, embedStyles, { maxWidth: 610 })) html=true attrs={ style: textAdCopyStyle } />
                       <common-table align="right" padding=0 spacing=0>
                         <tr>
                           <td style=`${textAdButtonStyle}`>
