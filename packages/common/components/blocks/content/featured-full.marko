@@ -1,5 +1,7 @@
 import contentUrl from "@industrial-media/common/utils/content-url";
 import contentList from "@industrial-media/common/graphql/fragments/content-list";
+import parseEmbeddedMedia from "@mindful-web/marko-newsletters/utils/parse-embedded-media";
+import embedStyles from "@industrial-media/common/utils/embed-styles";
 import waterMarkDisplay from "@industrial-media/common/utils/watermark-display";
 import defaultValue from "@mindful-web/marko-core/utils/default-value";
 
@@ -96,7 +98,7 @@ $ const contentLinkStyle = defaultValue(input.contentLinkStyle, {
                     <@link href=contentUrl(out, node.siteContext.url) target="_blank" attrs={ style: contentLinkStyle } />
                   </marko-core-obj-text>
                   <if(showBody === true) >
-                    <marko-core-obj-text tag="div" obj=node field="body" html=true attrs={ style: teaserStyle } />
+                    <marko-core-text tag="div" value=parseEmbeddedMedia(node.body, Object.assign({}, embedStyles, { maxWidth: 630 })) html=true attrs={ style: teaserStyle } />
                   </if>
                   <else-if(showTeaser != false)>
                     <marko-core-obj-text tag="div" obj=node field="teaser" html=true attrs={ style: teaserStyle } />
